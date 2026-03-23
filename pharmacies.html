@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacies- goPHARMA</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            color: var(--white);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .pharmacy-list-section {
+            padding: 4rem 5%;
+            background: var(--light);
+        }
+
+        .w-100 {
+            width: 100%;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar fade-in">
+        <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-plus"></i></div> go<span>PHARMA</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="pharmacies.html" class="active">Pharmacies</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="auth-buttons">
+            <button class="btn-login" onclick="window.location.href='login.html'">Login</button>
+            <button class="btn-signup" onclick="window.location.href='signup.html'">Sign Up</button>
+        </div>
+    </nav>
+
+    <header class="page-header fade-up">
+        <h1>Pharmacies in Thrissur</h1>
+        <p>Browse our network of trusted medical stores.</p>
+    </header>
+
+    <section class="pharmacy-list-section">
+        <div class="results-grid fade-up" style="animation-delay: 0.2s;" id="pharmacy-list-container">
+            <!-- Dynamically populated from data.js -->
+        </div>
+    </section>
+
+    <script src="auth.js"></script>
+    <script src="data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('pharmacy-list-container');
+            if (!container) return;
+
+            mockPharmacies.forEach(pharmacy => {
+                const card = document.createElement('div');
+                card.className = 'pharmacy-card';
+                if (pharmacy.isJanaushadhi) {
+                    card.style.border = '2px solid #ea580c';
+                }
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h3 style="${pharmacy.isJanaushadhi ? 'color: #ea580c;' : ''}">${pharmacy.name}</h3>
+                        <span class="distance-badge" ${pharmacy.isJanaushadhi ? 'style="background: rgba(234, 88, 12, 0.1); color: #ea580c;"' : ''}>${pharmacy.hours || 'Open'}</span>
+                    </div>
+                    <div class="pharmacy-location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>${pharmacy.location}</span>
+                    </div>
+                    <div class="stock-status" style="border-top: none; padding-top: 0; margin-top: auto;">
+                         <button class="btn-directions w-100" onclick="window.open('https://maps.google.com/?q=${pharmacy.lat},${pharmacy.lng}', '_blank')" ${pharmacy.isJanaushadhi ? 'style="background: #ea580c;"' : ''}>
+                             <i class="fa-solid fa-map"></i> View on Map
+                         </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        });
+    </script>
+</body>
+
+</html>

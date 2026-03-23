@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>goPHARMA - Find Your Medicine Faster</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar fade-in">
+        <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-plus"></i></div> go<span>PHARMA</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="pharmacies.html">Pharmacies</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="auth-buttons">
+            <button class="btn-login" onclick="window.location.href='login.html'">Login</button>
+            <button class="btn-signup" onclick="window.location.href='signup.html'">Sign Up</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero fade-up">
+        <div class="hero-content">
+            <h1>Find Medicines <br><span class="highlight">Instantly</span> </h1>
+            <p>Enter your prescribed medicine below and we will find the closest pharmacies that have your medicine in
+                stock.</p>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="medicine-input"
+                        placeholder="Enter medicine name (e.g., Paracetamol, Amoxicillin)..." autocomplete="off">
+                    <button id="search-btn" class="btn-search">Search</button>
+                    <button id="scan-btn" class="btn-scan"><i class="fa-solid fa-camera"></i> Scan Prescription</button>
+                    <input type="file" id="ocr-upload" accept="image/*" capture="environment" class="hidden">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section hidden" id="results-section">
+        <div id="results-section-content">
+            <h2 id="search-query-display" class="search-query-display">"Paracetamol"</h2>
+            <div id="results-count" class="results-count">Searching pharmacies...</div>
+            
+            <div class="loader hidden" id="search-loader"></div>
+            
+            <div id="chart-container" class="fade-up hidden" style="background: white; padding: 1.5rem; border-radius: 1rem; box-shadow: var(--shadow-sm); margin-bottom: 2rem;">
+                <h3 style="margin-bottom: 1rem; color: var(--dark); font-size: 1.1rem;"><i class="fa-solid fa-chart-line" style="color: var(--primary);"></i> Live Real-Time Stock Analysis Matrix</h3>
+                <canvas id="stockChart" height="90"></canvas>
+            </div>
+
+            <div class="results-grid" id="results-grid">
+                <!-- Pharmacy Cards will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section / Placeholder if no search -->
+    <section class="features" id="features-section">
+        <div class="feature-card fade-up" style="animation-delay: 0.1s;">
+            <div class="feature-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <h3>Location Based</h3>
+            <p>Find the nearest pharmacies and save your time .</p>
+        </div>
+        <div class="feature-card fade-up" style="animation-delay: 0.2s;">
+            <div class="feature-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+            <h3>Real-time Stock</h3>
+            <p>Know exactly who has your medicine before you even leave home.</p>
+        </div>
+        <div class="feature-card fade-up" style="animation-delay: 0.3s;">
+            <div class="feature-icon"><i class="fa-solid fa-robot"></i></div>
+            <h3>24/7 AI Support</h3>
+            <p>Ask our smart chatbot anything about your prescriptions or general health queries.</p>
+        </div>
+    </section>
+
+    <!-- Chatbot UI -->
+    <div class="chatbot-wrapper">
+        <button class="chatbot-toggle" id="chatbot-toggle">
+            <i class="fa-solid fa-comment-medical icon-open"></i>
+            <i class="fa-solid fa-xmark icon-close hidden"></i>
+        </button>
+
+        <div class="chatbot-window hidden" id="chatbot-window">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="bot-avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div>
+                        <h3>goPHARMA Bot</h3>
+                        <span class="status">Online</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot">
+                    <div class="message-content">
+                        Hello! I am your goPHARMA AI assistant. How can I help you today? You can ask me about
+                        medicines, pharmacies, or health tips!
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type your question here...">
+                <button id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="auth.js"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
